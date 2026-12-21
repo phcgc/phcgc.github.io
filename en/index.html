@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centrífuga: Bubble Shooter for Android</title>
+<meta name="description" content="A bubble shooter turned inside out: fire from the core and burst matching colors. Free on Google Play.">
+<meta name="theme-color" content="#070914">
+<link rel="canonical" href="https://phcgc.github.io/en/">
+<link rel="alternate" hreflang="pt" href="https://phcgc.github.io/">
+<link rel="alternate" hreflang="en" href="https://phcgc.github.io/en/">
+<link rel="alternate" hreflang="es" href="https://phcgc.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://phcgc.github.io/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Centrífuga: Bubble Shooter for Android">
+<meta property="og:description" content="A bubble shooter turned inside out: fire from the core and burst matching colors. Free on Google Play.">
+<meta property="og:url" content="https://phcgc.github.io/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://phcgc.github.io/assets/img/share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="suggest" hidden></div>
+<header class="hero">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="top">
+<a class="brand" href="/en/"><img src="/assets/img/logo.svg" width="40" height="40" alt=""><span>Centrífuga</span></a>
+<nav class="langs" aria-label="Language"><a href="/" lang="pt" hreflang="pt" aria-label="Português">PT</a><a href="/en/" lang="en" hreflang="en" aria-label="English" aria-current=page>EN</a><a href="/es/" lang="es" hreflang="es" aria-label="Español">ES</a></nav>
+</div>
+<div class="stage">
+<div class="text">
+<h1>Centrífuga <small>Everything starts in the center. Nothing can stay there.</small></h1>
+<p>A bubble shooter turned inside out. The core in the middle of the screen fires colored orbs at the walls around it. Connect three or more of the same color to burst them, and fling away everything left hanging.</p>
+<a class="play" href="https://play.google.com/store/apps/details?id=com.paulocamara.centrifuga"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.600v18.800a1 1 0 0 0 1.500.9l16-9.400a1 1 0 0 0 0-1.800l-16-9.400a1 1 0 0 0-1.500.9z"/></svg>Get it on Google Play</a>
+<p class="free">Free for Android, with ads you can remove.</p>
+</div>
+<div class="toy">
+<button id="board" type="button" aria-label="Mini board: aim and fire. On a keyboard, use the arrow keys and Enter."></button>
+<p>Try it here: aim at a group and tap to fire.</p>
+</div>
+</div>
+</header>
+<main id="main">
+<section class="band how"><div class="in">
+<div>
+<h2>It takes a minute to learn</h2>
+<p class="lead">And it is hard to put down. One finger is enough, and it never covers the board.</p>
+<ol class="steps">
+<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#0a0d1e"/><circle cx="18" cy="54" r="9" fill="#ffaa2b"/><circle cx="15.3" cy="50.9" r="2.2" fill="#fff"/><path d="M26 46L44 28" stroke="#ffaa2b" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/><circle cx="53" cy="19" r="8.5" fill="none" stroke="#ffaa2b" stroke-width="2.5" stroke-dasharray="4 3"/></svg><div><h3>Aim and fire</h3><p>Slide your finger along the bar. The dotted line shows where the orb will stick. Lift your finger to fire.</p></div></li>
+<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#0a0d1e"/><circle cx="20" cy="24" r="9" fill="#ff3db8"/><circle cx="17.3" cy="20.9" r="2.2" fill="#fff"/><circle cx="38" cy="24" r="9" fill="#ff3db8"/><circle cx="35.3" cy="20.9" r="2.2" fill="#fff"/><circle cx="56" cy="24" r="9" fill="#ff3db8"/><circle cx="53.3" cy="20.9" r="2.2" fill="#fff"/><path d="M20 42v10M38 42v14M56 42v10M29 43l-3 9M47 43l3 9" stroke="#ff3db8" stroke-width="3" stroke-linecap="round"/></svg><div><h3>Connect three</h3><p>Three or more touching orbs of one color burst.</p></div></li>
+<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#0a0d1e"/><circle cx="48" cy="24" r="9" fill="#22e6ff"/><circle cx="45.3" cy="20.9" r="2.2" fill="#fff"/><circle cx="26" cy="30" r="7" fill="#7dff4a"/><circle cx="23.9" cy="27.6" r="1.7" fill="#fff"/><circle cx="42" cy="48" r="7" fill="#ffaa2b"/><circle cx="39.9" cy="45.5" r="1.7" fill="#fff"/><path d="M14 58L34 42M28 62l6-7M10 44l6-5" stroke="#8e96be" stroke-width="3" stroke-linecap="round"/></svg><div><h3>Fling the rest</h3><p>Orbs that lose their link to the rim are flung outward and score double.</p></div></li>
+<li><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#0a0d1e"/><rect x="11" y="11" width="50" height="50" rx="5" fill="none" stroke="#8e96be" stroke-width="3"/><circle cx="36" cy="36" r="6" fill="#fff"/><path d="M36 16v8m-4-3l4 4 4-4M36 56v-8m-4 3l4-4 4 4M16 36h8m-3-4l4 4-4 4M56 36h-8m3-4l-4 4 4 4" fill="none" stroke="#ff3db8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Protect the core</h3><p>Every shot that bursts nothing brings the walls closer. If an orb reaches the center, the game is over.</p></div></li>
+</ol>
+</div>
+<div class="phone"><img src="/assets/img/level5-pt.webp" width="720" height="1440" alt="Level 5, with the walls closing in" loading="lazy"></div>
+</div></section>
+<section>
+<div class="band modes-title"><div class="in"><h2>Three ways to play</h2></div></div>
+<div class="modes">
+<div style="background:var(--cyan)"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="5" y="5" width="102" height="102" rx="14.75" fill="none" stroke="#0a0d1e" stroke-width="10"/><rect x="24" y="24" width="64" height="64" rx="10.0" fill="none" stroke="#0a0d1e" stroke-width="7"/><rect x="39" y="39" width="34" height="34" rx="6.25" fill="none" stroke="#0a0d1e" stroke-width="4"/><circle cx="56" cy="56" r="7" fill="#0a0d1e"/></svg><div><h3>Classic</h3><p>The walls close in faster and faster. How far can you get?</p></div></div>
+<div style="background:var(--pink)"><svg viewBox="0 0 112 112" aria-hidden="true"><rect x="6" y="14" width="100" height="92" rx="16" fill="#0a0d1e"/><path d="M32 4v20M80 4v20" stroke="#0a0d1e" stroke-width="10" stroke-linecap="round"/><path d="M6 38h100" stroke="#ff3db8" stroke-width="5"/><circle cx="30" cy="58" r="8" fill="#ff3db8"/><circle cx="27.6" cy="55.2" r="1.9" fill="#fff"/><circle cx="56" cy="58" r="8" fill="#22e6ff"/><circle cx="53.6" cy="55.2" r="1.9" fill="#fff"/><circle cx="82" cy="58" r="8" fill="#ffaa2b"/><circle cx="79.6" cy="55.2" r="1.9" fill="#fff"/><circle cx="30" cy="84" r="8" fill="#7dff4a"/><circle cx="27.6" cy="81.2" r="1.9" fill="#fff"/><circle cx="56" cy="84" r="8" fill="#ff3db8"/><circle cx="53.6" cy="81.2" r="1.9" fill="#fff"/><circle cx="82" cy="84" r="7" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 3"/></svg><div><h3>Daily challenge</h3><p>The same orbs for everyone and a new board every day. Play on consecutive days to keep your streak.</p></div></div>
+<div style="background:var(--green)"><svg viewBox="0 0 112 112" aria-hidden="true"><path d="M56 56m0-6a6 6 0 0 1 6 6a14 14 0 0 1-28 0a24 24 0 0 1 48 0a34 34 0 0 1-68 0a44 44 0 0 1 88 0" fill="none" stroke="#0a0d1e" stroke-width="8" stroke-linecap="round"/></svg><div><h3>Zen</h3><p>No game over and no rush. If the core is hit, the board starts again and you keep playing.</p></div></div>
+</div>
+</section>
+<section class="band"><div class="in">
+<h2>See the game up close</h2>
+<ul class="shots" tabindex="0" aria-label="See the game up close">
+<li><div class="phone"><img src="/assets/img/home-en.webp" width="720" height="1440" alt="Three modes and three new missions a day" loading="lazy"></div><p>Three modes and three new missions a day</p></li>
+<li><div class="phone"><img src="/assets/img/game-en.webp" width="720" height="1440" alt="A fresh board in Classic" loading="lazy"></div><p>A fresh board in Classic</p></li>
+<li><div class="phone"><img src="/assets/img/level5-pt.webp" width="720" height="1440" alt="Level 5, with the walls closing in" loading="lazy"></div><p>Level 5, with the walls closing in</p></li>
+<li><div class="phone"><img src="/assets/img/clear-pt.webp" width="720" height="1440" alt="Board cleared: +5000 points" loading="lazy"></div><p>Board cleared: +5000 points</p></li>
+</ul>
+</div></section>
+<section class="band powers"><div class="in">
+<h2>Seven golden powers</h2>
+<p class="lead">Some orbs turn golden. Free them, or burst an orb next to them, to earn a power.</p>
+<ul>
+<li><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#0a0d1e"/><g fill="none" stroke="#ffc04d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="58" r="19" fill="#ffc04d"/><path d="M61 44l7-8q6-6 11 1"/><path d="M82 26v-5M88 34h5M87 28l4-4" stroke-width="3.5"/></g></svg><h3>Bomb</h3><p>Bursts everything around where it hits</p></li>
+<li><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#0a0d1e"/><g fill="none" stroke="#ffc04d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 68a28 28 0 0 1 56 0" stroke="#ff3db8" stroke-width="7"/><path d="M33 68a19 19 0 0 1 38 0" stroke="#ffaa2b" stroke-width="7"/><path d="M42 68a10 10 0 0 1 20 0" stroke="#22e6ff" stroke-width="7"/></g></svg><h3>Rainbow</h3><p>Matches any color</p></li>
+<li><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#0a0d1e"/><g fill="none" stroke="#ffc04d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M52 24l23 8v18q0 20-23 31-23-11-23-31V32z" fill="#7dff4a" stroke="#7dff4a"/><path d="M42 52l8 8 14-16" stroke="#0a0d1e"/></g></svg><h3>Shield</h3><p>Saves you when an orb reaches the core</p></li>
+<li><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#0a0d1e"/><g fill="none" stroke="#ffc04d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="52" cy="52" r="7" fill="#ffc04d"/><path d="M52 36V22m-7 6l7-7 7 7M52 68v14m-7-6l7 7 7-7M36 52H22m6-7l-7 7 7 7M68 52h14m-6-7l7 7-7 7"/></g></svg><h3>Push</h3><p>Moves the structure out by one ring</p></li>
+<li><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#0a0d1e"/><g fill="none" stroke="#ffc04d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 82L82 22" stroke="#ff3db8" stroke-width="9"/><path d="M22 82L82 22" stroke="#fff" stroke-width="3"/><path d="M34 38l-6-6M70 74l6 6M44 30l-2-7M76 60l7 2"/></g></svg><h3>Laser</h3><p>A beam that cuts through to the rim</p></li>
+<li><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#0a0d1e"/><g fill="none" stroke="#ffc04d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="38" r="9" stroke="#22e6ff" stroke-dasharray="6 6"/><circle cx="68" cy="38" r="9" stroke="#22e6ff" stroke-dasharray="6 6"/><circle cx="52" cy="67" r="9" stroke="#22e6ff" stroke-dasharray="6 6"/><path d="M24 80L80 24"/></g></svg><h3>Color sweep</h3><p>Removes every orb of the loaded color</p></li>
+<li><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#0a0d1e"/><g fill="none" stroke="#ffc04d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M52 22v60M26 37l52 30M78 37L26 67M44 27l8 7 8-7M44 77l8-7 8 7" stroke="#22e6ff"/></g></svg><h3>Freeze</h3><p>The walls can’t close in for 8 shots</p></li>
+</ul>
+</div></section>
+<section class="band chain"><div class="in">
+<h2>Chain your shots up to ×5</h2>
+<p class="lead">Each shot in a row that bursts orbs scores more than the last. And a complete ring around the core disappears for 250 points.</p>
+<ol>
+<li style="--n:1.5;--k:1;--c:#22e6ff">×1</li>
+<li style="--n:2.5;--k:2;--c:#ff3db8">×2</li>
+<li style="--n:3.5;--k:3;--c:#ffaa2b">×3</li>
+<li style="--n:4.5;--k:4;--c:#7dff4a">×4</li>
+<li style="--n:5.5;--k:5;--c:#22e6ff">×5</li>
+</ol>
+<div class="facts">
+<div><h3>Play offline</h3><p>It works without a connection, on the bus or on a plane.</p></div>
+<div><h3>No account</h3><p>There is no sign-up. Your records and settings stay on your phone.</p></div>
+<div><h3>Your way</h3><p>Light or dark theme, original sounds and haptics. In English, Spanish, Portuguese and Brazilian Portuguese.</p></div>
+</div>
+</div></section>
+<section class="band end"><div class="in">
+<h2>Ready to fire?</h2>
+<p>The game is free and has ads. A single purchase, "Remove ads", removes the ads between games and makes continuing or doubling your score free.</p>
+<a class="play" href="https://play.google.com/store/apps/details?id=com.paulocamara.centrifuga"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 2.600v18.800a1 1 0 0 0 1.500.9l16-9.400a1 1 0 0 0 0-1.800l-16-9.400a1 1 0 0 0-1.500.9z"/></svg>Get it on Google Play</a>
+</div></section>
+</main>
+<footer><div class="in">
+<p>© 2026 Centrifuga Spin Forge. Google Play is a trademark of Google LLC.</p>
+<nav><a href="/centrifuga-privacidade/">Privacy policy</a><a href="https://play.google.com/store/apps/details?id=com.paulocamara.centrifuga">Google Play</a></nav>
+</div></footer>
+<script src="/assets/board.js"></script>
+</body>
+</html>
